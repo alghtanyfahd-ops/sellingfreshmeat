@@ -90,6 +90,30 @@
       color: var(--text-sub);
     }
 
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-support {
+      background: var(--bg-surface);
+      color: var(--gold);
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-support:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
     .pi-session-bar {
       display: flex;
       align-items: center;
@@ -390,7 +414,9 @@
       margin-bottom: 5px;
     }
 
-    .input-group input {
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: var(--radius-md);
@@ -399,6 +425,11 @@
       color: var(--text-main);
       font-family: inherit;
       font-size: 0.92rem;
+    }
+
+    .input-group textarea {
+      min-height: 95px;
+      resize: vertical;
     }
 
     .total-row {
@@ -441,6 +472,90 @@
       border-color: rgba(239, 68, 68, 0.5);
       color: var(--danger);
     }
+
+    /* نافذة خدمة العملاء والشكاوى */
+    .support-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .support-modal-backdrop.open {
+      display: flex;
+    }
+
+    .support-modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-surface);
+      border: 1px solid rgba(229, 169, 60, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    .btn-close-modal {
+      background: var(--bg-card);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1rem;
+    }
+
+    .btn-close-modal:hover {
+      color: var(--text-main);
+      border-color: var(--gold);
+    }
+
+    .modal-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-submit-complaint {
+      flex: 1;
+      min-width: 170px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.94rem;
+    }
+
+    .btn-mailto-complaint {
+      background: var(--bg-card);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+    }
   </style>
 </head>
 <body>
@@ -454,10 +569,16 @@
         </div>
       </div>
 
-      <div class="pi-session-bar">
-        <span class="pi-dot"></span>
-        <span id="userStatus">زائر غير مسجل</span>
-        <button id="loginBtn" class="btn-pi-auth" onclick="authenticatePiUser()">دخول Pi</button>
+      <div class="header-actions">
+        <button type="button" class="btn-support" onclick="openSupportModal()">
+          <span>🎧 خدمة العملاء / شكوى</span>
+        </button>
+
+        <div class="pi-session-bar">
+          <span class="pi-dot"></span>
+          <span id="userStatus">زائر غير مسجل</span>
+          <button id="loginBtn" class="btn-pi-auth" onclick="authenticatePiUser()">دخول Pi</button>
+        </div>
       </div>
     </div>
   </header>
@@ -468,7 +589,7 @@
         <h2>تشكيلة واسعة من اللحوم الطازجة والمختارة بعناية</h2>
         <p>
           اختر أي قطعة لحم واضغط زر <strong>دفع 0.0001 π</strong> لتجربة الدفع المباشر عبر Pi Network،
-          أو أضف عدة منتجات إلى السلة لإتمام طلب مجمع.
+          أو أضف عدة منتجات إلى السلة لإتمام طلب مجمع. وفي حال وجود أي مشكلة أو شكوى، تواصل مع فريق خدمة العملاء.
         </p>
       </div>
       <div class="filter-pills" id="categoryFilters">
@@ -519,12 +640,66 @@
     </aside>
   </main>
 
+  <!-- نافذة خدمة العملاء وتقديم الشكاوى -->
+  <div id="supportModalBackdrop" class="support-modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="support-modal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
+      <div class="modal-header">
+        <h3 id="supportModalTitle">🎧 خدمة العملاء وتقديم الشكاوى</h3>
+        <button type="button" class="btn-close-modal" onclick="closeSupportModal()" aria-label="إغلاق">✕</button>
+      </div>
+
+      <form id="complaintForm" onsubmit="submitComplaint(event)">
+        <div class="input-group">
+          <label for="complaintName">الاسم أو حساب Pi</label>
+          <input type="text" id="complaintName" required placeholder="مثال: @username أو فهد" />
+        </div>
+
+        <div class="input-group">
+          <label for="complaintEmail">البريد الإلكتروني للتواصل</label>
+          <input type="email" id="complaintEmail" required placeholder="name@hotmail.com" />
+        </div>
+
+        <div class="input-group">
+          <label for="complaintOrderId">رقم الطلب أو رقم المعاملة (اختياري)</label>
+          <input type="text" id="complaintOrderId" placeholder="مثال: MEAT-1732000000000" />
+        </div>
+
+        <div class="input-group">
+          <label for="complaintType">نوع المشكلة أو الشكوى</label>
+          <select id="complaintType">
+            <option value="مشكلة في الدفع عبر Pi Network">مشكلة في الدفع عبر Pi Network</option>
+            <option value="تأخر أو مشكلة في التوصيل">تأخر أو مشكلة في التوصيل</option>
+            <option value="ملاحظة على جودة أو وزن اللحم">ملاحظة على جودة أو وزن اللحم</option>
+            <option value="استفسار عام أو طلب تعديل">استفسار عام أو طلب تعديل</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="complaintMessage">تفاصيل الشكوى</label>
+          <textarea id="complaintMessage" required placeholder="اشرح المشكلة بوضوح لمساعدتك بأسرع وقت..."></textarea>
+        </div>
+
+        <div class="modal-actions-row">
+          <button type="submit" id="submitComplaintBtn" class="btn-submit-complaint">
+            إرسال الشكوى
+          </button>
+          <button type="button" class="btn-mailto-complaint" onclick="openMailClientForComplaint()">
+            فتح البريد الإلكتروني
+          </button>
+        </div>
+      </form>
+
+      <div id="complaintStatusBox" class="status-panel" style="display: none;"></div>
+    </div>
+  </div>
+
   <script>
     const CONFIG = {
       backendUrl: "",
       piVersion: "2.0",
       piSandbox: true,
       unitPayAmount: 0.0001,
+      supportEmail: "alghtanyfahd@hotmail.com",
     };
 
     const PRODUCTS = [
@@ -597,6 +772,120 @@
     let activeCategory = "الكل";
     let cart = [];
     let currentPiUser = null;
+    let lastOrderId = "";
+
+    function openSupportModal() {
+      const backdrop = document.getElementById("supportModalBackdrop");
+      const nameInput = document.getElementById("complaintName");
+      const emailInput = document.getElementById("complaintEmail");
+      const orderInput = document.getElementById("complaintOrderId");
+
+      const mainName = document.getElementById("customerName").value.trim();
+      const mainEmail = document.getElementById("customerEmail").value.trim();
+
+      if (!nameInput.value.trim()) {
+        nameInput.value = mainName || (currentPiUser ? `@${currentPiUser.username}` : "");
+      }
+      if (!emailInput.value.trim() && mainEmail) {
+        emailInput.value = mainEmail;
+      }
+      if (!orderInput.value.trim() && lastOrderId) {
+        orderInput.value = lastOrderId;
+      }
+
+      backdrop.classList.add("open");
+    }
+
+    function closeSupportModal() {
+      document.getElementById("supportModalBackdrop").classList.remove("open");
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === "supportModalBackdrop") {
+        closeSupportModal();
+      }
+    }
+
+    function setComplaintStatus(message, type = "normal") {
+      const box = document.getElementById("complaintStatusBox");
+      box.style.display = "block";
+      box.textContent = message;
+      box.className = "status-panel";
+      if (type === "success") box.classList.add("success");
+      if (type === "error") box.classList.add("error");
+    }
+
+    function buildComplaintText() {
+      return {
+        ticketId: `SUP-${Date.now()}`,
+        name: document.getElementById("complaintName").value.trim(),
+        email: document.getElementById("complaintEmail").value.trim(),
+        orderId: document.getElementById("complaintOrderId").value.trim() || "غير محدد",
+        type: document.getElementById("complaintType").value,
+        message: document.getElementById("complaintMessage").value.trim(),
+        piUsername: currentPiUser ? currentPiUser.username : null,
+      };
+    }
+
+    function openMailClientForComplaint() {
+      const data = buildComplaintText();
+      if (!data.message) {
+        setComplaintStatus("يرجى كتابة تفاصيل الشكوى أولاً قبل فتح البريد.", "error");
+        return;
+      }
+      const subject = encodeURIComponent(`شكوى / خدمة عملاء - ${data.type} (${data.ticketId})`);
+      const body = encodeURIComponent(
+        `رقم التذكرة: ${data.ticketId}\n` +
+          `الاسم / حساب Pi: ${data.name}\n` +
+          `البريد الإلكتروني: ${data.email}\n` +
+          `رقم الطلب: ${data.orderId}\n` +
+          `نوع الشكوى: ${data.type}\n\n` +
+          `التفاصيل:\n${data.message}`
+      );
+      window.location.href = `mailto:${CONFIG.supportEmail}?subject=${subject}&body=${body}`;
+    }
+
+    async function submitComplaint(event) {
+      event.preventDefault();
+      const submitBtn = document.getElementById("submitComplaintBtn");
+      const data = buildComplaintText();
+
+      submitBtn.disabled = true;
+      setComplaintStatus("جاري إرسال الشكوى إلى خدمة العملاء...", "normal");
+
+      try {
+        const res = await fetch(`${CONFIG.backendUrl}/api/support/complaint`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+
+        if (res.ok) {
+          const result = await res.json().catch(() => ({}));
+          setComplaintStatus(
+            `✅ تم استلام شكواك بنجاح!\n` +
+              `رقم التذكرة: ${data.ticketId}\n` +
+              `${result.message || "سيتواصل معك فريق خدمة العملاء قريباً."}`,
+            "success"
+          );
+          document.getElementById("complaintMessage").value = "";
+        } else {
+          setComplaintStatus(
+            `⚠️ تعذر الإرسال التلقائي للخادم حالياً (رقم التذكرة: ${data.ticketId}).\n` +
+              `يمكنك الضغط على "فتح البريد الإلكتروني" لإرسال الشكوى مباشرة إلى ${CONFIG.supportEmail}.`,
+            "error"
+          );
+        }
+      } catch (err) {
+        setComplaintStatus(
+          `⚠️ الخادم الخلفي غير متصل حالياً (رقم التذكرة: ${data.ticketId}).\n` +
+            `اضغط على "فتح البريد الإلكتروني" لإرسال شكواك مباشرة إلى ${CONFIG.supportEmail}.`,
+          "error"
+        );
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
 
     function initPiSdk() {
       if (window.Pi && typeof window.Pi.init === "function") {
@@ -614,8 +903,8 @@
       const box = document.getElementById("statusBox");
       box.textContent = message;
       box.className = "status-panel";
-      if (type === "success") box.classList.add("status-panel", "success");
-      if (type === "error") box.classList.add("status-panel", "error");
+      if (type === "success") box.classList.add("success");
+      if (type === "error") box.classList.add("error");
     }
 
     function filterProducts(category, btnEl) {
@@ -779,6 +1068,7 @@
       }
 
       const orderId = metadata.orderId;
+      lastOrderId = orderId;
       setStatus(`جاري إنشاء طلب الدفع #${orderId} بقيمة ${amountPi.toFixed(4)} π...`, "normal");
 
       window.Pi.createPayment(
