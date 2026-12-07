@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مضارب الجزارة | متجر لحوم الإبل والبقر والغنم - Pi Network</title>
+  <title>مضارب الجزارة | متجر اللحوم الطازجة ونظام الولاء - Pi Network</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
-      --bg-canvas: #120d0b;
-      --bg-surface: #1c1411;
-      --bg-card: #241915;
-      --bg-card-hover: #2d1f1a;
-      --gold: #e5a93c;
-      --gold-soft: rgba(229, 169, 60, 0.16);
-      --crimson: #c2332d;
-      --crimson-dark: #8e1f1a;
-      --text-main: #fdf8f3;
-      --text-sub: #c7b8ad;
-      --border: rgba(229, 169, 60, 0.22);
+      --bg-dark: #0b0f19;
+      --bg-surface: #131a2a;
+      --bg-card: #1a2338;
+      --bg-card-hover: #212c46;
+      --primary-coral: #ff4d5a;
+      --primary-orange: #ff8a3d;
+      --accent-gold: #fbbf24;
+      --accent-teal: #14b8a6;
+      --accent-purple: #8b5cf6;
+      --accent-cyan: #38bdf8;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --border: rgba(148, 163, 184, 0.18);
       --success: #22c55e;
       --danger: #ef4444;
       --radius-lg: 20px;
@@ -33,9 +35,10 @@
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       background:
-        radial-gradient(circle at 15% 0%, rgba(194, 51, 45, 0.18), transparent 45%),
-        radial-gradient(circle at 85% 10%, rgba(229, 169, 60, 0.14), transparent 40%),
-        var(--bg-canvas);
+        radial-gradient(circle at 12% 8%, rgba(255, 77, 90, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(20, 184, 166, 0.12), transparent 45%),
+        var(--bg-dark);
       color: var(--text-main);
       line-height: 1.65;
       min-height: 100vh;
@@ -44,22 +47,22 @@
 
     .topbar {
       border-bottom: 1px solid var(--border);
-      background: rgba(18, 13, 11, 0.88);
-      backdrop-filter: blur(12px);
+      background: rgba(11, 15, 25, 0.86);
+      backdrop-filter: blur(14px);
       position: sticky;
       top: 0;
       z-index: 30;
     }
 
     .topbar-inner {
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 16px 20px;
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .brand-wrap {
@@ -71,22 +74,24 @@
     .brand-emblem {
       width: 48px;
       height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--crimson), var(--gold));
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary-coral), var(--primary-orange), var(--accent-purple));
       display: grid;
       place-items: center;
-      font-size: 1.4rem;
-      box-shadow: 0 8px 20px rgba(194, 51, 45, 0.3);
+      font-size: 1.45rem;
+      box-shadow: 0 8px 22px rgba(255, 77, 90, 0.32);
     }
 
     .brand-title {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
-      letter-spacing: 0.2px;
+      background: linear-gradient(90deg, #ffffff, #fde68a, #bae6fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .brand-sub {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--text-sub);
     }
 
@@ -94,43 +99,52 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .points-pill-top {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(20, 184, 166, 0.22));
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #e9d5ff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
     }
 
     .btn-support {
-      background: var(--bg-surface);
-      color: var(--gold);
-      border: 1px solid rgba(229, 169, 60, 0.45);
-      padding: 9px 15px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
     .btn-support:hover {
-      background: var(--gold-soft);
-      border-color: var(--gold);
+      background: rgba(56, 189, 248, 0.24);
     }
 
     .pi-session-bar {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .pi-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 10px var(--gold);
+      background: var(--accent-teal);
+      box-shadow: 0 0 10px var(--accent-teal);
     }
 
     button {
@@ -138,7 +152,7 @@
       border: none;
       font-family: inherit;
       font-weight: 700;
-      transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.16s ease, opacity 0.2s ease, box-shadow 0.2s ease;
     }
 
     button:active:not(:disabled) {
@@ -151,41 +165,188 @@
     }
 
     .btn-pi-auth {
-      background: linear-gradient(135deg, var(--gold), #c88919);
-      color: #160f0c;
-      padding: 8px 16px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--primary-orange));
+      color: #111827;
+      padding: 7px 15px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
     }
 
-    .hero-banner {
-      max-width: 1220px;
-      margin: 26px auto 0;
+    /* لوحة المكافآت: الدخول اليومي 30 يوم + الإحالة + النقاط */
+    .rewards-wrapper {
+      max-width: 1260px;
+      margin: 22px auto 0;
       padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
     }
 
-    .hero-card {
-      background: linear-gradient(125deg, #271713 0%, #19110e 65%, #2b1a12 100%);
+    @media (max-width: 920px) {
+      .rewards-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .reward-card {
+      background: linear-gradient(135deg, rgba(26, 35, 56, 0.95), rgba(19, 26, 42, 0.95));
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 26px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reward-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-coral), var(--accent-gold), var(--accent-teal), var(--accent-purple));
+    }
+
+    .reward-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .hero-copy h2 {
-      font-size: 1.4rem;
-      color: var(--gold);
-      margin-bottom: 6px;
+    .reward-head h2 {
+      font-size: 1.08rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .hero-copy p {
+    .discount-status-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--accent-gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .discount-status-badge.unlocked {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .streak-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-tile {
+      background: rgba(11, 15, 25, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-tile strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--accent-cyan);
+    }
+
+    .stat-tile span {
+      font-size: 0.78rem;
       color: var(--text-sub);
-      font-size: 0.94rem;
-      max-width: 680px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(11, 15, 25, 0.85);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary-coral), var(--primary-orange), var(--accent-gold), var(--accent-teal));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .streak-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-checkin {
+      background: linear-gradient(135deg, var(--accent-teal), #0d9488);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+    }
+
+    .btn-demo-30 {
+      background: rgba(139, 92, 246, 0.2);
+      color: #ddd6fe;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+    }
+
+    .referral-box {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .referral-box input {
+      flex: 1;
+      background: rgba(11, 15, 25, 0.75);
+      border: 1px solid var(--border);
+      color: var(--accent-cyan);
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      direction: ltr;
+    }
+
+    .btn-copy-ref {
+      background: linear-gradient(135deg, var(--accent-purple), #6d28d9);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .ref-note {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    /* فلاتر المنتجات */
+    .filter-bar-wrap {
+      max-width: 1260px;
+      margin: 22px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
     .filter-pills {
@@ -198,24 +359,24 @@
       background: var(--bg-surface);
       color: var(--text-sub);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 0.85rem;
     }
 
     .filter-pill.active,
     .filter-pill:hover {
-      background: var(--crimson);
+      background: linear-gradient(135deg, var(--primary-coral), var(--primary-orange));
       color: #fff;
-      border-color: var(--crimson);
+      border-color: transparent;
     }
 
     .main-grid {
-      max-width: 1220px;
-      margin: 26px auto 0;
+      max-width: 1260px;
+      margin: 20px auto 0;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: minmax(0, 2.15fr) minmax(320px, 1fr);
+      grid-template-columns: minmax(0, 2.2fr) minmax(320px, 1fr);
       gap: 24px;
     }
 
@@ -233,13 +394,13 @@
     }
 
     .section-header h3 {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: var(--text-main);
     }
 
     .section-header span {
       font-size: 0.85rem;
-      color: var(--gold);
+      color: var(--accent-teal);
     }
 
     .products-grid {
@@ -252,7 +413,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -261,9 +422,9 @@
     }
 
     .product-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       background: var(--bg-card-hover);
-      border-color: rgba(229, 169, 60, 0.45);
+      border-color: rgba(56, 189, 248, 0.45);
     }
 
     .card-top {
@@ -274,41 +435,47 @@
     }
 
     .category-tag {
-      background: var(--gold-soft);
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
     }
 
+    .tag-camel { background: rgba(255, 138, 61, 0.18); color: #fdba74; }
+    .tag-beef { background: rgba(255, 77, 90, 0.18); color: #fda4af; }
+    .tag-sheep { background: rgba(20, 184, 166, 0.18); color: #5eead4; }
+    .tag-box { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+
     .weight-tag {
       font-size: 0.78rem;
       color: var(--text-sub);
+      background: rgba(11, 15, 25, 0.55);
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
     .product-title {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       color: var(--text-main);
-      margin-top: 8px;
+      margin-top: 10px;
       margin-bottom: 6px;
     }
 
     .product-desc {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--text-sub);
     }
 
     .card-actions {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       margin-top: auto;
     }
 
     .btn-pay-unified {
       width: 100%;
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      background: linear-gradient(135deg, var(--primary-coral), var(--primary-orange));
       color: #fff;
       padding: 12px 14px;
       border-radius: var(--radius-md);
@@ -316,12 +483,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: 0.98rem;
-      box-shadow: 0 6px 16px rgba(194, 51, 45, 0.28);
+      font-size: 0.94rem;
+      box-shadow: 0 6px 18px rgba(255, 77, 90, 0.28);
     }
 
     .btn-pay-unified:hover {
-      background: linear-gradient(135deg, #d63c35, #9f231e);
+      opacity: 0.94;
     }
 
     .pi-badge-symbol {
@@ -331,8 +498,8 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: var(--gold);
-      color: #160f0c;
+      background: #fff;
+      color: #111827;
       font-weight: 900;
       font-size: 0.92rem;
       line-height: 1;
@@ -340,17 +507,16 @@
 
     .btn-add-cart {
       width: 100%;
-      background: transparent;
-      color: var(--text-sub);
-      border: 1px dashed rgba(229, 169, 60, 0.35);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-cyan);
+      border: 1px dashed rgba(56, 189, 248, 0.35);
       padding: 7px 10px;
       border-radius: var(--radius-md);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
     }
 
     .btn-add-cart:hover {
-      color: var(--gold);
-      border-color: var(--gold);
+      background: rgba(56, 189, 248, 0.16);
     }
 
     .order-drawer {
@@ -360,12 +526,12 @@
       padding: 22px;
       height: fit-content;
       position: sticky;
-      top: 90px;
+      top: 88px;
     }
 
     .order-drawer h3 {
-      font-size: 1.15rem;
-      color: var(--gold);
+      font-size: 1.12rem;
+      color: var(--accent-gold);
       margin-bottom: 14px;
     }
 
@@ -373,7 +539,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .cart-row {
@@ -385,7 +551,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .qty-box {
@@ -409,7 +575,7 @@
 
     .input-group label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-sub);
       margin-bottom: 5px;
     }
@@ -424,32 +590,51 @@
       background: var(--bg-card);
       color: var(--text-main);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .input-group textarea {
-      min-height: 95px;
+      min-height: 92px;
       resize: vertical;
     }
 
-    .total-row {
+    .price-breakdown {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .price-line {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 14px 0;
-      margin-top: 8px;
-      border-top: 1px solid var(--border);
-      font-weight: 800;
+      color: var(--text-sub);
+    }
+
+    .price-line.discount {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .price-line.final {
+      color: #fff;
       font-size: 1.05rem;
+      font-weight: 800;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
     }
 
     .btn-checkout-all {
       width: 100%;
-      background: linear-gradient(135deg, var(--gold), #c68716);
-      color: #160f0c;
+      margin-top: 14px;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-cyan));
+      color: #08101c;
       padding: 12px 16px;
       border-radius: var(--radius-md);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
     .status-panel {
@@ -458,26 +643,26 @@
       border-radius: var(--radius-md);
       background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-sub);
       white-space: pre-line;
     }
 
     .status-panel.success {
       border-color: rgba(34, 197, 94, 0.5);
-      color: var(--success);
+      color: #86efac;
     }
 
     .status-panel.error {
       border-color: rgba(239, 68, 68, 0.5);
-      color: var(--danger);
+      color: #fca5a5;
     }
 
     /* نافذة خدمة العملاء والشكاوى */
     .support-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -494,10 +679,10 @@
       width: 100%;
       max-width: 520px;
       background: var(--bg-surface);
-      border: 1px solid rgba(229, 169, 60, 0.4);
+      border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: var(--radius-lg);
       padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
       max-height: 92vh;
       overflow-y: auto;
     }
@@ -512,8 +697,8 @@
     }
 
     .modal-header h3 {
-      color: var(--gold);
-      font-size: 1.15rem;
+      color: var(--accent-cyan);
+      font-size: 1.12rem;
     }
 
     .btn-close-modal {
@@ -526,11 +711,6 @@
       font-size: 1rem;
     }
 
-    .btn-close-modal:hover {
-      color: var(--text-main);
-      border-color: var(--gold);
-    }
-
     .modal-actions-row {
       display: flex;
       flex-wrap: wrap;
@@ -541,20 +721,20 @@
     .btn-submit-complaint {
       flex: 1;
       min-width: 170px;
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      background: linear-gradient(135deg, var(--primary-coral), var(--primary-orange));
       color: #fff;
       padding: 11px 16px;
       border-radius: var(--radius-md);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
 
     .btn-mailto-complaint {
       background: var(--bg-card);
-      color: var(--gold);
+      color: var(--accent-cyan);
       border: 1px solid var(--border);
       padding: 11px 14px;
       border-radius: var(--radius-md);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
   </style>
 </head>
@@ -565,11 +745,13 @@
         <div class="brand-emblem">🥩</div>
         <div>
           <h1 class="brand-title">مضارب الجزارة للحوم الطازجة</h1>
-          <p class="brand-sub">إبل • بقر • غنم • تقطيع يومي وتوثيق عبر Pi Network</p>
+          <p class="brand-sub">إبل • بقر • غنم • نقاط دخول يومي وإحالة عبر Pi Network</p>
         </div>
       </div>
 
       <div class="header-actions">
+        <span id="topPointsBadge" class="points-pill-top">⭐ 0 نقطة</span>
+
         <button type="button" class="btn-support" onclick="openSupportModal()">
           <span>🎧 خدمة العملاء / شكوى</span>
         </button>
@@ -583,29 +765,83 @@
     </div>
   </header>
 
-  <section class="hero-banner">
-    <div class="hero-card">
-      <div class="hero-copy">
-        <h2>تشكيلة واسعة من اللحوم الطازجة والمختارة بعناية</h2>
-        <p>
-          اختر أي قطعة لحم واضغط زر <strong>دفع 0.0001 π</strong> لتجربة الدفع المباشر عبر Pi Network،
-          أو أضف عدة منتجات إلى السلة لإتمام طلب مجمع. وفي حال وجود أي مشكلة أو شكوى، تواصل مع فريق خدمة العملاء.
-        </p>
+  <!-- قسم نظام النقاط والدخول اليومي (30 يوم = خصم 30%) والإحالة -->
+  <section class="rewards-wrapper">
+    <div class="reward-card">
+      <div class="reward-head">
+        <h2>🔥 تحدي الدخول اليومي (30 يوماً = خصم 30%)</h2>
+        <span id="discountBadge" class="discount-status-badge">متبقي 30 يوماً لخصم 30%</span>
       </div>
-      <div class="filter-pills" id="categoryFilters">
-        <button class="filter-pill active" onclick="filterProducts('الكل', this)">الكل</button>
-        <button class="filter-pill" onclick="filterProducts('لحوم الإبل', this)">لحوم الإبل</button>
-        <button class="filter-pill" onclick="filterProducts('لحوم البقر', this)">لحوم البقر</button>
-        <button class="filter-pill" onclick="filterProducts('لحوم الغنم', this)">لحوم الغنم</button>
-        <button class="filter-pill" onclick="filterProducts('بوكسات وتقطيع خاص', this)">بوكسات وتقطيع خاص</button>
+
+      <div class="streak-stats">
+        <div class="stat-tile">
+          <strong id="streakDaysVal">0 / 30</strong>
+          <span>أيام الدخول المتتالية</span>
+        </div>
+        <div class="stat-tile">
+          <strong id="pointsVal">0</strong>
+          <span>نقاط الولاء</span>
+        </div>
+        <div class="stat-tile">
+          <strong id="discountRateVal">0%</strong>
+          <span>الخصم الفعّال حالياً</span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="streakProgressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="streak-actions">
+        <button type="button" id="dailyCheckinBtn" class="btn-checkin" onclick="claimDailyLogin()">
+          تسجيل دخول اليوم (+10 نقاط)
+        </button>
+        <button type="button" class="btn-demo-30" onclick="simulate30DaysStreak()">
+          محاكاة إكمال 30 يوماً (تفعيل خصم 30%)
+        </button>
+      </div>
+    </div>
+
+    <div class="reward-card">
+      <div class="reward-head">
+        <h2>🎁 نظام الإحالة ومشاركة الأصدقاء</h2>
+        <span class="discount-status-badge">+50 نقطة لكل إحالة</span>
+      </div>
+
+      <p class="ref-note">
+        شارك رابط الإحالة الخاص بك مع أصدقائك؛ عند دخول أي صديق عبر رابطك تحصل فوراً على <strong>50 نقطة</strong> إضافية في رصيدك.
+      </p>
+
+      <div class="referral-box">
+        <input type="text" id="referralLinkInput" readonly />
+        <button type="button" class="btn-copy-ref" onclick="copyReferralLink()">نسخ الرابط</button>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span id="referralStatsText" class="ref-note">عدد الإحالات المسجلة: 0</span>
+        <button type="button" class="btn-demo-30" onclick="simulateReferralBonus()">
+          + تسجيل إحالة تجريبية (+50 نقطة)
+        </button>
       </div>
     </div>
   </section>
 
+  <!-- شريط تصنيفات المنتجات -->
+  <div class="filter-bar-wrap">
+    <div class="filter-pills" id="categoryFilters">
+      <button class="filter-pill active" onclick="filterProducts('الكل', this)">الكل</button>
+      <button class="filter-pill" onclick="filterProducts('لحوم الإبل', this)">لحوم الإبل</button>
+      <button class="filter-pill" onclick="filterProducts('لحوم البقر', this)">لحوم البقر</button>
+      <button class="filter-pill" onclick="filterProducts('لحوم الغنم', this)">لحوم الغنم</button>
+      <button class="filter-pill" onclick="filterProducts('بوكسات وتقطيع خاص', this)">بوكسات وتقطيع خاص</button>
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي: المنتجات + السلة -->
   <main class="main-grid">
     <section>
       <div class="section-header">
-        <h3>قائمة المنتجات الطازجة</h3>
+        <h3>قائمة اللحوم الطازجة</h3>
         <span id="productsCount"></span>
       </div>
       <div id="productsGrid" class="products-grid"></div>
@@ -614,7 +850,7 @@
     <aside class="order-drawer">
       <h3>سلة الطلبات المجمعة</h3>
       <div id="cartItems" class="cart-list">
-        <p style="color: var(--text-sub); font-size: 0.88rem;">السلة فارغة حالياً.</p>
+        <p style="color: var(--text-sub); font-size: 0.86rem;">السلة فارغة حالياً.</p>
       </div>
 
       <div class="input-group">
@@ -627,9 +863,19 @@
         <input type="email" id="customerEmail" placeholder="name@hotmail.com" />
       </div>
 
-      <div class="total-row">
-        <span>إجمالي السلة:</span>
-        <span id="cartTotal">0.0000 π</span>
+      <div class="price-breakdown">
+        <div class="price-line">
+          <span>المجموع الفرعي:</span>
+          <span id="cartSubtotal">0.000000 π</span>
+        </div>
+        <div class="price-line discount">
+          <span>خصم الولاء (30 يوماً):</span>
+          <span id="cartDiscountAmount">-0.000000 π (0%)</span>
+        </div>
+        <div class="price-line final">
+          <span>الإجمالي النهائي:</span>
+          <span id="cartTotal">0.000000 π</span>
+        </div>
       </div>
 
       <button id="checkoutBtn" class="btn-checkout-all" onclick="checkoutCartWithPi()" disabled>
@@ -670,7 +916,8 @@
             <option value="مشكلة في الدفع عبر Pi Network">مشكلة في الدفع عبر Pi Network</option>
             <option value="تأخر أو مشكلة في التوصيل">تأخر أو مشكلة في التوصيل</option>
             <option value="ملاحظة على جودة أو وزن اللحم">ملاحظة على جودة أو وزن اللحم</option>
-            <option value="استفسار عام أو طلب تعديل">استفسار عام أو طلب تعديل</option>
+            <option value="مشكلة في النقاط أو خصم 30 يوماً">مشكلة في النقاط أو خصم 30 يوماً</option>
+            <option value="استفسار عام">استفسار عام</option>
           </select>
         </div>
 
@@ -698,7 +945,9 @@
       backendUrl: "",
       piVersion: "2.0",
       piSandbox: true,
-      unitPayAmount: 0.0001,
+      unitPayAmount: 0.000002,
+      targetStreakDays: 30,
+      streakDiscountPercent: 30,
       supportEmail: "alghtanyfahd@hotmail.com",
     };
 
@@ -710,6 +959,7 @@
         desc: "لحم حاشي طازج مختار بعناية للكبسة والمندي والمرق.",
         pricePi: CONFIG.unitPayAmount,
         category: "لحوم الإبل",
+        tagClass: "tag-camel",
       },
       {
         id: 2,
@@ -718,6 +968,7 @@
         desc: "ريش إبل منتقاة للشواء على الفحم بتتبيلة مميزة.",
         pricePi: CONFIG.unitPayAmount,
         category: "لحوم الإبل",
+        tagClass: "tag-camel",
       },
       {
         id: 3,
@@ -726,6 +977,7 @@
         desc: "تقطيع طازج يومياً مناسب للستيك والمشاوي والطبخ السريع.",
         pricePi: CONFIG.unitPayAmount,
         category: "لحوم البقر",
+        tagClass: "tag-beef",
       },
       {
         id: 4,
@@ -734,6 +986,7 @@
         desc: "موزات بقر غنية بالنكهة ومثالية للطهي البطيء والأطباق الفاخرة.",
         pricePi: CONFIG.unitPayAmount,
         category: "لحوم البقر",
+        tagClass: "tag-beef",
       },
       {
         id: 5,
@@ -742,6 +995,7 @@
         desc: "لحم غنم طازج عالي الطراوة مناسب للولائم والمناسبات.",
         pricePi: CONFIG.unitPayAmount,
         category: "لحوم الغنم",
+        tagClass: "tag-sheep",
       },
       {
         id: 6,
@@ -750,6 +1004,7 @@
         desc: "مكعبات غنم طازجة جاهزة للأسياخ والشواء المباشر.",
         pricePi: CONFIG.unitPayAmount,
         category: "لحوم الغنم",
+        tagClass: "tag-sheep",
       },
       {
         id: 7,
@@ -758,6 +1013,7 @@
         desc: "فرم طازج يومي للكفتة والبرغر والمعجنات.",
         pricePi: CONFIG.unitPayAmount,
         category: "بوكسات وتقطيع خاص",
+        tagClass: "tag-box",
       },
       {
         id: 8,
@@ -766,14 +1022,183 @@
         desc: "تشكيلة طازجة تجمع بين لحم الإبل والبقر والغنم للجلسات والعائلات.",
         pricePi: CONFIG.unitPayAmount,
         category: "بوكسات وتقطيع خاص",
+        tagClass: "tag-box",
       },
     ];
+
+    const LOYALTY_STORAGE_KEY = "freshmeat_pi_loyalty_v1";
+    let loyaltyState = {
+      points: 0,
+      streakDays: 0,
+      lastCheckinDate: null,
+      referralCode: "",
+      referralsCount: 0,
+      appliedIncomingRef: false,
+    };
 
     let activeCategory = "الكل";
     let cart = [];
     let currentPiUser = null;
     let lastOrderId = "";
 
+    function getTodayDateString() {
+      const now = new Date();
+      return now.toISOString().split("T")[0];
+    }
+
+    function getYesterdayDateString() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return d.toISOString().split("T")[0];
+    }
+
+    function saveLoyaltyState() {
+      localStorage.setItem(LOYALTY_STORAGE_KEY, JSON.stringify(loyaltyState));
+    }
+
+    function loadLoyaltyState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LOYALTY_STORAGE_KEY));
+        if (saved && typeof saved === "object") {
+          loyaltyState = { ...loyaltyState, ...saved };
+        }
+      } catch (_) {}
+
+      if (!loyaltyState.referralCode) {
+        loyaltyState.referralCode = "MEAT-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      }
+
+      // التحقق من وجود إحالة قادمة عبر الرابط (?ref=...)
+      const params = new URLSearchParams(window.location.search);
+      const refParam = params.get("ref");
+      if (refParam && refParam !== loyaltyState.referralCode && !loyaltyState.appliedIncomingRef) {
+        loyaltyState.appliedIncomingRef = true;
+        loyaltyState.points += 25;
+        setStatus(`🎁 تم تفعيل دعوة الإحالة (${refParam}) وحصلت على +25 نقطة ترحيبية!`, "success");
+      }
+
+      // التحقق من استمرارية الدخول المتتالي (إذا انقطع أكثر من يوم يعود العداد إلى 0)
+      const today = getTodayDateString();
+      const yesterday = getYesterdayDateString();
+      if (
+        loyaltyState.lastCheckinDate &&
+        loyaltyState.lastCheckinDate !== today &&
+        loyaltyState.lastCheckinDate !== yesterday
+      ) {
+        loyaltyState.streakDays = 0;
+      }
+
+      saveLoyaltyState();
+      renderLoyaltyUI();
+    }
+
+    function getActiveDiscountPercent() {
+      return loyaltyState.streakDays >= CONFIG.targetStreakDays ? CONFIG.streakDiscountPercent : 0;
+    }
+
+    function applyLoyaltyDiscount(amount) {
+      const discountPct = getActiveDiscountPercent();
+      if (discountPct <= 0) return Number(amount.toFixed(6));
+      const discounted = amount * (1 - discountPct / 100);
+      return Number(discounted.toFixed(6));
+    }
+
+    function claimDailyLogin() {
+      const today = getTodayDateString();
+      if (loyaltyState.lastCheckinDate === today) {
+        setStatus("تم تسجيل دخولك اليوم مسبقاً! عد غداً لمواصلة السلسلة.", "normal");
+        return;
+      }
+
+      const yesterday = getYesterdayDateString();
+      if (loyaltyState.lastCheckinDate === yesterday) {
+        loyaltyState.streakDays += 1;
+      } else {
+        loyaltyState.streakDays = 1;
+      }
+
+      loyaltyState.lastCheckinDate = today;
+      loyaltyState.points += 10;
+
+      if (loyaltyState.streakDays === CONFIG.targetStreakDays) {
+        loyaltyState.points += 100;
+        setStatus("🎉 تهانينا! أكملت 30 يوماً متتالية وتم تفعيل خصم 30% + 100 نقطة مكافأة!", "success");
+      } else {
+        setStatus(
+          `✅ تم تسجيل دخول اليوم (${loyaltyState.streakDays}/30) وحصلت على +10 نقاط!`,
+          "success"
+        );
+      }
+
+      saveLoyaltyState();
+      renderLoyaltyUI();
+      renderCart();
+    }
+
+    function simulate30DaysStreak() {
+      loyaltyState.streakDays = 30;
+      loyaltyState.lastCheckinDate = getTodayDateString();
+      loyaltyState.points += 300;
+      saveLoyaltyState();
+      renderLoyaltyUI();
+      renderCart();
+      setStatus("🎉 تم تفعيل حالة الدخول لـ 30 يوماً متتالية! خصم 30% مفعل الآن على جميع الطلبات.", "success");
+    }
+
+    function simulateReferralBonus() {
+      loyaltyState.referralsCount += 1;
+      loyaltyState.points += 50;
+      saveLoyaltyState();
+      renderLoyaltyUI();
+      setStatus("🎁 تم احتساب إحالة جديدة وإضافة +50 نقطة إلى رصيدك!", "success");
+    }
+
+    function copyReferralLink() {
+      const input = document.getElementById("referralLinkInput");
+      input.select();
+      input.setSelectionRange(0, 99999);
+      navigator.clipboard?.writeText(input.value);
+      setStatus(`📋 تم نسخ رابط الإحالة الخاص بك:\n${input.value}`, "success");
+    }
+
+    function renderLoyaltyUI() {
+      const days = Math.min(loyaltyState.streakDays, CONFIG.targetStreakDays);
+      const pct = Math.round((days / CONFIG.targetStreakDays) * 100);
+      const discountPct = getActiveDiscountPercent();
+      const today = getTodayDateString();
+
+      document.getElementById("topPointsBadge").textContent = `⭐ ${loyaltyState.points} نقطة`;
+      document.getElementById("streakDaysVal").textContent = `${loyaltyState.streakDays} / 30`;
+      document.getElementById("pointsVal").textContent = loyaltyState.points;
+      document.getElementById("discountRateVal").textContent = `${discountPct}%`;
+      document.getElementById("streakProgressFill").style.width = `${pct}%`;
+
+      const badge = document.getElementById("discountBadge");
+      if (discountPct > 0) {
+        badge.textContent = "✅ خصم 30% مفعّل الآن!";
+        badge.classList.add("unlocked");
+      } else {
+        const remaining = Math.max(0, CONFIG.targetStreakDays - loyaltyState.streakDays);
+        badge.textContent = `متبقي ${remaining} يوماً لخصم 30%`;
+        badge.classList.remove("unlocked");
+      }
+
+      const checkinBtn = document.getElementById("dailyCheckinBtn");
+      if (loyaltyState.lastCheckinDate === today) {
+        checkinBtn.textContent = "تم تسجيل دخول اليوم ✓";
+        checkinBtn.disabled = true;
+      } else {
+        checkinBtn.textContent = "تسجيل دخول اليوم (+10 نقاط)";
+        checkinBtn.disabled = false;
+      }
+
+      const baseUrl = window.location.origin + window.location.pathname;
+      const refCode = currentPiUser ? currentPiUser.username : loyaltyState.referralCode;
+      document.getElementById("referralLinkInput").value = `${baseUrl}?ref=${encodeURIComponent(refCode)}`;
+      document.getElementById("referralStatsText").textContent = `عدد الإحالات المسجلة: ${loyaltyState.referralsCount}`;
+    }
+
+    /* خدمة العملاء والشكاوى */
     function openSupportModal() {
       const backdrop = document.getElementById("supportModalBackdrop");
       const nameInput = document.getElementById("complaintName");
@@ -887,6 +1312,7 @@
       }
     }
 
+    /* Pi SDK والمنتجات والدفع */
     function initPiSdk() {
       if (window.Pi && typeof window.Pi.init === "function") {
         window.Pi.init({
@@ -931,7 +1357,7 @@
             <article class="product-card">
               <div>
                 <div class="card-top">
-                  <span class="category-tag">${p.category}</span>
+                  <span class="category-tag ${p.tagClass}">${p.category}</span>
                   <span class="weight-tag">${p.weight}</span>
                 </div>
                 <h4 class="product-title">${p.name}</h4>
@@ -940,7 +1366,7 @@
 
               <div class="card-actions">
                 <button class="btn-pay-unified" onclick="paySingleProductWithPi(${p.id})">
-                  <span>دفع 0.0001</span>
+                  <span>دفع 0.000002</span>
                   <span class="pi-badge-symbol" aria-label="رمز باي">π</span>
                 </button>
                 <button class="btn-add-cart" onclick="addToCart(${p.id})">
@@ -977,20 +1403,26 @@
       renderCart();
     }
 
-    function getCartTotal() {
+    function getCartSubtotal() {
       return Number(
-        cart.reduce((sum, item) => sum + item.pricePi * item.quantity, 0).toFixed(4)
+        cart.reduce((sum, item) => sum + item.pricePi * item.quantity, 0).toFixed(6)
       );
     }
 
     function renderCart() {
       const cartEl = document.getElementById("cartItems");
+      const subtotalEl = document.getElementById("cartSubtotal");
+      const discountEl = document.getElementById("cartDiscountAmount");
       const totalEl = document.getElementById("cartTotal");
       const checkoutBtn = document.getElementById("checkoutBtn");
 
+      const discountPct = getActiveDiscountPercent();
+
       if (cart.length === 0) {
-        cartEl.innerHTML = `<p style="color: var(--text-sub); font-size: 0.88rem;">السلة فارغة حالياً.</p>`;
-        totalEl.textContent = "0.0000 π";
+        cartEl.innerHTML = `<p style="color: var(--text-sub); font-size: 0.86rem;">السلة فارغة حالياً.</p>`;
+        subtotalEl.textContent = "0.000000 π";
+        discountEl.textContent = `-0.000000 π (${discountPct}%)`;
+        totalEl.textContent = "0.000000 π";
         checkoutBtn.disabled = true;
         return;
       }
@@ -1001,7 +1433,7 @@
             <div class="cart-row">
               <div>
                 <strong>${item.name}</strong><br />
-                <small style="color: var(--text-sub);">${(item.pricePi * item.quantity).toFixed(4)} π</small>
+                <small style="color: var(--text-sub);">${(item.pricePi * item.quantity).toFixed(6)} π</small>
               </div>
               <div class="qty-box">
                 <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
@@ -1013,8 +1445,13 @@
         )
         .join("");
 
-      const total = getCartTotal();
-      totalEl.textContent = `${total.toFixed(4)} π`;
+      const subtotal = getCartSubtotal();
+      const finalTotal = applyLoyaltyDiscount(subtotal);
+      const savedAmount = Number((subtotal - finalTotal).toFixed(6));
+
+      subtotalEl.textContent = `${subtotal.toFixed(6)} π`;
+      discountEl.textContent = `-${savedAmount.toFixed(6)} π (${discountPct}%)`;
+      totalEl.textContent = `${finalTotal.toFixed(6)} π`;
       checkoutBtn.disabled = false;
     }
 
@@ -1041,6 +1478,7 @@
           nameInput.value = currentPiUser.username;
         }
 
+        renderLoyaltyUI();
         setStatus(`تم تسجيل الدخول بنجاح بحساب @${currentPiUser.username}`, "success");
       } catch (err) {
         setStatus(`فشل تسجيل الدخول: ${err.message || err}`, "error");
@@ -1069,7 +1507,7 @@
 
       const orderId = metadata.orderId;
       lastOrderId = orderId;
-      setStatus(`جاري إنشاء طلب الدفع #${orderId} بقيمة ${amountPi.toFixed(4)} π...`, "normal");
+      setStatus(`جاري إنشاء طلب الدفع #${orderId} بقيمة ${amountPi.toFixed(6)} π...`, "normal");
 
       window.Pi.createPayment(
         {
@@ -1103,13 +1541,17 @@
               paymentTxid: txid,
             });
 
+            loyaltyState.points += 5;
+            saveLoyaltyState();
+            renderLoyaltyUI();
+
             if (clearCartAfter) {
               cart = [];
               renderCart();
             }
 
             setStatus(
-              `✅ تم إتمام الطلب #${orderId} بنجاح!\n` +
+              `✅ تم إتمام الطلب #${orderId} بنجاح! (+5 نقاط ولاء)\n` +
                 `رقم المعاملة (TXID): ${txid}\n` +
                 `حالة البريد (Hotmail): ${mailRes.message || "تم الإرسال"}`,
               "success"
@@ -1129,6 +1571,8 @@
       const product = PRODUCTS.find((p) => p.id === productId);
       if (!product) return;
 
+      const discountPct = getActiveDiscountPercent();
+      const finalAmount = applyLoyaltyDiscount(CONFIG.unitPayAmount);
       const customerName =
         document.getElementById("customerName").value.trim() ||
         (currentPiUser ? currentPiUser.username : "عميل المتجر");
@@ -1136,17 +1580,18 @@
       const orderId = `MEAT-${Date.now()}`;
 
       await executePiPaymentFlow({
-        amountPi: CONFIG.unitPayAmount,
-        memo: `${product.name} (${product.weight}) - #${orderId}`,
+        amountPi: finalAmount,
+        memo: `${product.name} (${product.weight}) - خصم ${discountPct}% - #${orderId}`,
         metadata: {
           orderId,
           customerName,
           customerEmail,
+          discountPercent: discountPct,
           items: [
             {
               name: product.name,
               quantity: 1,
-              price: CONFIG.unitPayAmount.toFixed(4),
+              price: finalAmount.toFixed(6),
             },
           ],
         },
@@ -1155,12 +1600,14 @@
     }
 
     async function checkoutCartWithPi() {
-      const totalPi = getCartTotal();
-      if (totalPi <= 0) {
+      const subtotal = getCartSubtotal();
+      if (subtotal <= 0) {
         setStatus("السلة فارغة.", "error");
         return;
       }
 
+      const discountPct = getActiveDiscountPercent();
+      const finalTotal = applyLoyaltyDiscount(subtotal);
       const customerName =
         document.getElementById("customerName").value.trim() ||
         (currentPiUser ? currentPiUser.username : "عميل المتجر");
@@ -1170,22 +1617,24 @@
       const formattedItems = cart.map((item) => ({
         name: item.name,
         quantity: item.quantity,
-        price: (item.pricePi * item.quantity).toFixed(4),
+        price: applyLoyaltyDiscount(item.pricePi * item.quantity).toFixed(6),
       }));
 
       await executePiPaymentFlow({
-        amountPi: totalPi,
-        memo: `طلب لحوم طازجة #${orderId}`,
+        amountPi: finalTotal,
+        memo: `طلب لحوم طازجة #${orderId} (خصم ${discountPct}%)`,
         metadata: {
           orderId,
           customerName,
           customerEmail,
+          discountPercent: discountPct,
           items: formattedItems,
         },
         clearCartAfter: true,
       });
     }
 
+    loadLoyaltyState();
     renderProducts();
     renderCart();
     initPiSdk();
