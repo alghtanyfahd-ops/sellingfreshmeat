@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مضارب الجزارة | متجر اللحوم الطازجة ونظام الولاء - Pi Network</title>
+  <title>مضارب الجزارة | متجر اللحوم الطازجة ونظام الولاء - Pi Mainnet</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
@@ -95,6 +95,20 @@
       color: var(--text-sub);
     }
 
+    .mainnet-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-inline-start: 6px;
+    }
+
     .header-actions {
       display: flex;
       flex-wrap: wrap;
@@ -143,8 +157,8 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--accent-teal);
-      box-shadow: 0 0 10px var(--accent-teal);
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
     }
 
     button {
@@ -172,7 +186,6 @@
       font-size: 0.84rem;
     }
 
-    /* لوحة المكافآت: الدخول اليومي 30 يوم + الإحالة + النقاط */
     .rewards-wrapper {
       max-width: 1260px;
       margin: 22px auto 0;
@@ -337,7 +350,6 @@
       color: var(--text-sub);
     }
 
-    /* فلاتر المنتجات */
     .filter-bar-wrap {
       max-width: 1260px;
       margin: 22px auto 0;
@@ -658,7 +670,6 @@
       color: #fca5a5;
     }
 
-    /* نافذة خدمة العملاء والشكاوى */
     .support-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -744,8 +755,11 @@
       <div class="brand-wrap">
         <div class="brand-emblem">🥩</div>
         <div>
-          <h1 class="brand-title">مضارب الجزارة للحوم الطازجة</h1>
-          <p class="brand-sub">إبل • بقر • غنم • نقاط دخول يومي وإحالة عبر Pi Network</p>
+          <h1 class="brand-title">
+            مضارب الجزارة للحوم الطازجة
+            <span class="mainnet-pill">● Pi Mainnet</span>
+          </h1>
+          <p class="brand-sub">إبل • بقر • غنم • دفع حقيقي على شبكة Mainnet عبر Pi Browser</p>
         </div>
       </div>
 
@@ -765,7 +779,6 @@
     </div>
   </header>
 
-  <!-- قسم نظام النقاط والدخول اليومي (30 يوم = خصم 30%) والإحالة -->
   <section class="rewards-wrapper">
     <div class="reward-card">
       <div class="reward-head">
@@ -826,7 +839,6 @@
     </div>
   </section>
 
-  <!-- شريط تصنيفات المنتجات -->
   <div class="filter-bar-wrap">
     <div class="filter-pills" id="categoryFilters">
       <button class="filter-pill active" onclick="filterProducts('الكل', this)">الكل</button>
@@ -837,7 +849,6 @@
     </div>
   </div>
 
-  <!-- المحتوى الرئيسي: المنتجات + السلة -->
   <main class="main-grid">
     <section>
       <div class="section-header">
@@ -873,20 +884,19 @@
           <span id="cartDiscountAmount">-0.000000 π (0%)</span>
         </div>
         <div class="price-line final">
-          <span>الإجمالي النهائي:</span>
+          <span>الإجمالي النهائي (Mainnet):</span>
           <span id="cartTotal">0.000000 π</span>
         </div>
       </div>
 
       <button id="checkoutBtn" class="btn-checkout-all" onclick="checkoutCartWithPi()" disabled>
-        إتمام طلب السلة عبر Pi
+        إتمام طلب السلة عبر Pi Mainnet
       </button>
 
-      <div id="statusBox" class="status-panel">جاهز للتشغيل. افتح الصفحة داخل Pi Browser لإجراء الدفع.</div>
+      <div id="statusBox" class="status-panel">جاهز للتشغيل على Pi Mainnet. افتح الصفحة داخل Pi Browser لإجراء الدفع.</div>
     </aside>
   </main>
 
-  <!-- نافذة خدمة العملاء وتقديم الشكاوى -->
   <div id="supportModalBackdrop" class="support-modal-backdrop" onclick="handleBackdropClick(event)">
     <div class="support-modal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
       <div class="modal-header">
@@ -906,14 +916,14 @@
         </div>
 
         <div class="input-group">
-          <label for="complaintOrderId">رقم الطلب أو رقم المعاملة (اختياري)</label>
+          <label for="complaintOrderId">رقم الطلب أو رقم المعاملة TXID (اختياري)</label>
           <input type="text" id="complaintOrderId" placeholder="مثال: MEAT-1732000000000" />
         </div>
 
         <div class="input-group">
           <label for="complaintType">نوع المشكلة أو الشكوى</label>
           <select id="complaintType">
-            <option value="مشكلة في الدفع عبر Pi Network">مشكلة في الدفع عبر Pi Network</option>
+            <option value="مشكلة في الدفع على Pi Mainnet">مشكلة في الدفع على Pi Mainnet</option>
             <option value="تأخر أو مشكلة في التوصيل">تأخر أو مشكلة في التوصيل</option>
             <option value="ملاحظة على جودة أو وزن اللحم">ملاحظة على جودة أو وزن اللحم</option>
             <option value="مشكلة في النقاط أو خصم 30 يوماً">مشكلة في النقاط أو خصم 30 يوماً</option>
@@ -944,7 +954,8 @@
     const CONFIG = {
       backendUrl: "",
       piVersion: "2.0",
-      piSandbox: true,
+      piSandbox: false, // وضع Mainnet الرسمي داخل Pi Browser
+      piNetwork: "Pi Mainnet",
       unitPayAmount: 0.000002,
       targetStreakDays: 30,
       streakDiscountPercent: 30,
@@ -1026,7 +1037,7 @@
       },
     ];
 
-    const LOYALTY_STORAGE_KEY = "freshmeat_pi_loyalty_v1";
+    const LOYALTY_STORAGE_KEY = "freshmeat_pi_mainnet_loyalty_v1";
     let loyaltyState = {
       points: 0,
       streakDays: 0,
@@ -1041,9 +1052,13 @@
     let currentPiUser = null;
     let lastOrderId = "";
 
+    function isInsidePiBrowser() {
+      const ua = navigator.userAgent || "";
+      return /PiBrowser/i.test(ua) || Boolean(window.Pi && typeof window.Pi.createPayment === "function");
+    }
+
     function getTodayDateString() {
-      const now = new Date();
-      return now.toISOString().split("T")[0];
+      return new Date().toISOString().split("T")[0];
     }
 
     function getYesterdayDateString() {
@@ -1068,7 +1083,6 @@
         loyaltyState.referralCode = "MEAT-" + Math.random().toString(36).substring(2, 8).toUpperCase();
       }
 
-      // التحقق من وجود إحالة قادمة عبر الرابط (?ref=...)
       const params = new URLSearchParams(window.location.search);
       const refParam = params.get("ref");
       if (refParam && refParam !== loyaltyState.referralCode && !loyaltyState.appliedIncomingRef) {
@@ -1077,7 +1091,6 @@
         setStatus(`🎁 تم تفعيل دعوة الإحالة (${refParam}) وحصلت على +25 نقطة ترحيبية!`, "success");
       }
 
-      // التحقق من استمرارية الدخول المتتالي (إذا انقطع أكثر من يوم يعود العداد إلى 0)
       const today = getTodayDateString();
       const yesterday = getYesterdayDateString();
       if (
@@ -1198,7 +1211,6 @@
       document.getElementById("referralStatsText").textContent = `عدد الإحالات المسجلة: ${loyaltyState.referralsCount}`;
     }
 
-    /* خدمة العملاء والشكاوى */
     function openSupportModal() {
       const backdrop = document.getElementById("supportModalBackdrop");
       const nameInput = document.getElementById("complaintName");
@@ -1249,6 +1261,7 @@
         type: document.getElementById("complaintType").value,
         message: document.getElementById("complaintMessage").value.trim(),
         piUsername: currentPiUser ? currentPiUser.username : null,
+        network: CONFIG.piNetwork,
       };
     }
 
@@ -1258,12 +1271,13 @@
         setComplaintStatus("يرجى كتابة تفاصيل الشكوى أولاً قبل فتح البريد.", "error");
         return;
       }
-      const subject = encodeURIComponent(`شكوى / خدمة عملاء - ${data.type} (${data.ticketId})`);
+      const subject = encodeURIComponent(`شكوى / خدمة عملاء (Mainnet) - ${data.type} (${data.ticketId})`);
       const body = encodeURIComponent(
         `رقم التذكرة: ${data.ticketId}\n` +
+          `الشبكة: ${data.network}\n` +
           `الاسم / حساب Pi: ${data.name}\n` +
           `البريد الإلكتروني: ${data.email}\n` +
-          `رقم الطلب: ${data.orderId}\n` +
+          `رقم الطلب / TXID: ${data.orderId}\n` +
           `نوع الشكوى: ${data.type}\n\n` +
           `التفاصيل:\n${data.message}`
       );
@@ -1312,16 +1326,18 @@
       }
     }
 
-    /* Pi SDK والمنتجات والدفع */
     function initPiSdk() {
       if (window.Pi && typeof window.Pi.init === "function") {
         window.Pi.init({
           version: CONFIG.piVersion,
           sandbox: CONFIG.piSandbox,
         });
-        setStatus("تم تهيئة Pi SDK بنجاح.", "normal");
+        setStatus("تم تهيئة Pi SDK على شبكة Mainnet بنجاح.", "success");
       } else {
-        setStatus("تنبيه: Pi SDK غير مكتشف (افتح الصفحة داخل Pi Browser لتجربة الدفع الفعلي).", "normal");
+        setStatus(
+          "تنبيه: لم يتم اكتشاف Pi SDK. افتح التطبيق مباشرة داخل Pi Browser لإتمام الدفع على Mainnet.",
+          "normal"
+        );
       }
     }
 
@@ -1456,22 +1472,22 @@
     }
 
     async function authenticatePiUser() {
-      if (!window.Pi) {
-        setStatus("Pi SDK غير متوفر في هذا المتصفح. افتح التطبيق عبر Pi Browser.", "error");
+      if (!window.Pi || !isInsidePiBrowser()) {
+        setStatus("يجب فتح التطبيق داخل Pi Browser لتسجيل الدخول والدفع على Mainnet.", "error");
         return;
       }
 
       try {
-        setStatus("جاري تسجيل الدخول عبر Pi Network...", "normal");
+        setStatus("جاري تسجيل الدخول عبر Pi Mainnet...", "normal");
         const scopes = ["username", "payments"];
         const onIncompletePaymentFound = (payment) => {
-          console.warn("دفعة سابقة غير مكتملة:", payment);
+          console.warn("دفعة Mainnet سابقة غير مكتملة:", payment);
         };
 
         const auth = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
         currentPiUser = auth.user;
         document.getElementById("userStatus").textContent = `@${currentPiUser.username}`;
-        document.getElementById("loginBtn").textContent = "متصل";
+        document.getElementById("loginBtn").textContent = "متصل (Mainnet)";
 
         const nameInput = document.getElementById("customerName");
         if (!nameInput.value.trim()) {
@@ -1479,7 +1495,7 @@
         }
 
         renderLoyaltyUI();
-        setStatus(`تم تسجيل الدخول بنجاح بحساب @${currentPiUser.username}`, "success");
+        setStatus(`تم تسجيل الدخول بنجاح بحساب @${currentPiUser.username} على Mainnet`, "success");
       } catch (err) {
         setStatus(`فشل تسجيل الدخول: ${err.message || err}`, "error");
       }
@@ -1495,8 +1511,8 @@
     }
 
     async function executePiPaymentFlow({ amountPi, memo, metadata, clearCartAfter = false }) {
-      if (!window.Pi) {
-        setStatus("لا يمكن إتمام دفع Pi خارج Pi Browser.", "error");
+      if (!window.Pi || !isInsidePiBrowser()) {
+        setStatus("لا يمكن إتمام دفع Pi Mainnet خارج Pi Browser.", "error");
         return;
       }
 
@@ -1507,39 +1523,49 @@
 
       const orderId = metadata.orderId;
       lastOrderId = orderId;
-      setStatus(`جاري إنشاء طلب الدفع #${orderId} بقيمة ${amountPi.toFixed(6)} π...`, "normal");
+      setStatus(`جاري إنشاء طلب دفع Mainnet #${orderId} بقيمة ${amountPi.toFixed(6)} π...`, "normal");
 
       window.Pi.createPayment(
         {
           amount: amountPi,
           memo,
-          metadata,
+          metadata: {
+            ...metadata,
+            network: CONFIG.piNetwork,
+          },
         },
         {
           onReadyForServerApproval: async function (paymentId) {
-            setStatus(`تم إنشاء الدفع (${paymentId}). بانتظار موافقة الخادم...`, "normal");
+            setStatus(`تم إنشاء الدفع (${paymentId}). بانتظار موافقة الخادم على Mainnet...`, "normal");
             await fetch(`${CONFIG.backendUrl}/api/pi/approve`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ paymentId }),
+              body: JSON.stringify({ paymentId, network: CONFIG.piNetwork }),
             });
           },
           onReadyForServerCompletion: async function (paymentId, txid) {
-            setStatus(`تم تأكيد المعاملة (${txid}). جاري إكمال الطلب وإرسال إشعار Hotmail...`, "normal");
+            setStatus(`تم تأكيد المعاملة على Mainnet (${txid}). جاري إكمال الطلب...`, "normal");
             await fetch(`${CONFIG.backendUrl}/api/pi/complete`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ paymentId, txid }),
+              body: JSON.stringify({ paymentId, txid, network: CONFIG.piNetwork }),
             });
 
-            const mailRes = await sendOrderNotificationToBackend({
-              orderId,
-              customerName: metadata.customerName,
-              customerEmail: metadata.customerEmail,
-              items: metadata.items,
-              totalPi: amountPi,
-              paymentTxid: txid,
-            });
+            let mailMessage = "تم تسجيل الطلب";
+            try {
+              const mailRes = await sendOrderNotificationToBackend({
+                orderId,
+                customerName: metadata.customerName,
+                customerEmail: metadata.customerEmail,
+                items: metadata.items,
+                totalPi: amountPi,
+                paymentTxid: txid,
+                network: CONFIG.piNetwork,
+              });
+              mailMessage = mailRes.message || "تم الإرسال";
+            } catch (_) {
+              mailMessage = "بانتظار ربط مسار إشعار البريد في الخادم";
+            }
 
             loyaltyState.points += 5;
             saveLoyaltyState();
@@ -1551,9 +1577,9 @@
             }
 
             setStatus(
-              `✅ تم إتمام الطلب #${orderId} بنجاح! (+5 نقاط ولاء)\n` +
+              `✅ تم إتمام الطلب #${orderId} على Pi Mainnet! (+5 نقاط ولاء)\n` +
                 `رقم المعاملة (TXID): ${txid}\n` +
-                `حالة البريد (Hotmail): ${mailRes.message || "تم الإرسال"}`,
+                `حالة البريد (Hotmail): ${mailMessage}`,
               "success"
             );
           },
@@ -1561,7 +1587,7 @@
             setStatus("تم إلغاء عملية الدفع بواسطة المستخدم.", "error");
           },
           onError: function (error) {
-            setStatus(`حدث خطأ أثناء الدفع: ${error.message || error}`, "error");
+            setStatus(`حدث خطأ أثناء الدفع على Mainnet: ${error.message || error}`, "error");
           },
         }
       );
@@ -1581,7 +1607,7 @@
 
       await executePiPaymentFlow({
         amountPi: finalAmount,
-        memo: `${product.name} (${product.weight}) - خصم ${discountPct}% - #${orderId}`,
+        memo: `${product.name} (${product.weight}) - Mainnet - #${orderId}`,
         metadata: {
           orderId,
           customerName,
@@ -1622,7 +1648,7 @@
 
       await executePiPaymentFlow({
         amountPi: finalTotal,
-        memo: `طلب لحوم طازجة #${orderId} (خصم ${discountPct}%)`,
+        memo: `طلب لحوم طازجة Mainnet #${orderId} (خصم ${discountPct}%)`,
         metadata: {
           orderId,
           customerName,
