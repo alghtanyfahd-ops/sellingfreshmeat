@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة إدارة تطبيق بيع لحوم طازجة</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, sans-serif; }
+    body { background: #140c0e; color: #fdf2f2; min-height: 100vh; padding: 20px; }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    .card { background: #1f1215; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 20px; margin-bottom: 20px; overflow-x: auto; }
+    .login-box { max-width: 400px; margin: 80px auto; }
+    h1, h2 { margin-bottom: 14px; }
+    input { width: 100%; padding: 11px; margin-bottom: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: #2b181d; color: #fff; }
+    button { background: #b91c1c; color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    button:hover { opacity: 0.92; }
+    button.green { background: #15803d; font-size: 12px; padding: 6px 10px; }
+    button.dark { background: #374151; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .stat { background: #1f1215; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 18px; }
+    .stat span { color: #fca5a5; font-size: 13px; }
+    .stat strong { display: block; font-size: 26px; margin-top: 6px; color: #fbbf24; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 600px; }
+    th, td { text-align: right; padding: 11px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { color: #fca5a5; }
+    .badge { padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .new { background: rgba(234,179,8,0.2); color: #facc15; }
+    .done { background: rgba(22,163,74,0.2); color: #4ade80; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="adminLoginBox" class="card login-box">
+      <h2>إدارة تطبيق بيع لحوم طازجة</h2>
+      <input type="email" id="adminEmail" placeholder="البريد الإلكتروني للمدير" />
+      <input type="password" id="adminPass" placeholder="كلمة المرور" />
+      <button id="adminLoginBtn" style="width:100%">تسجيل الدخول</button>
+      <p id="loginErr" style="color:#f87171;margin-top:10px;font-size:13px;"></p>
+    </div>
+
+    <div id="dashboard" class="hidden">
+      <div class="topbar">
+        <h1>لوحة إدارة بيع لحوم طازجة</h1>
+        <button id="logoutBtn" class="dark">تسجيل خروج</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span>إجمالي تسجيلات الدخول</span><strong id="statLogins">0</strong></div>
+        <div class="stat"><span>إجمالي طلبات الشراء</span><strong id="statOrders">0</strong></div>
+        <div class="stat"><span>إجمالي المبيعات</span><strong id="statRevenue">0</strong></div>
+        <div class="stat"><span>الشكاوى الواردة</span><strong id="statComplaints">0</strong></div>
+      </div>
+
+      <div class="card">
+        <h2>طلبات شراء اللحوم والخدمات</h2>
+        <table>
+          <thead><tr><th>العميل</th><th>الصنف / الخدمة</th><th>الكمية / الوزن</th><th>المبلغ</th><th>ملاحظات</th><th>الحالة</th><th>الوقت</th><th>إجراء</th></tr></thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>سجل تسجيل دخول العملاء</h2>
+        <table>
+          <thead><tr><th>اسم العميل</th><th>المعرّف UID</th><th>الوقت</th></tr></thead>
+          <tbody id="loginsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>شكاوى العملاء</h2>
+        <table>
+          <thead><tr><th>العميل</th><th>نص الشكوى</th><th>الحالة</th><th>الوقت</th><th>إجراء</th></tr></thead>
+          <tbody id="complaintsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      db, auth, collection, query, orderBy, onSnapshot,
+      doc, updateDoc, signInWithEmailAndPassword, onAuthStateChanged, signOut
+    } from "./firebase-config.js";
+
+    const formatTime = (ts) => ts?.toDate ? ts.toDate().toLocaleString("ar-SA") : "الآن";
+
+    document.getElementById("adminLoginBtn").onclick = async () => {
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPass").value;
+      document.getElementById("loginErr").textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        document.getElementById("loginErr").textContent = "بيانات الدخول غير صحيحة: " + e.message;
+      }
+    };
+
+    document.getElementById("logoutBtn").onclick = () => signOut(auth);
+
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById("adminLoginBox").classList.toggle("hidden", !!user);
+      document.getElementById("dashboard").classList.toggle("hidden", !user);
+      if (user) startRealtimeListeners();
+    });
+
+    function startRealtimeListeners() {
+      onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+        document.getElementById("statOrders").textContent = snap.size;
+        let total = 0;
+        const tbody = document.getElementById("ordersBody");
+        tbody.innerHTML = "";
+        snap.forEach((d) => {
+          const item = d.data();
+          total += Number(item.amount || 0);
+          const delivered = item.orderStatus === "تم التوصيل";
+          tbody.innerHTML += `<tr>
+            <td>@${item.username || "زائر"}</td>
+            <td>${item.product || "-"}</td>
+            <td>${item.weightOrQty || "-"}</td>
+            <td>${item.amount || 0} ${item.currency || ""}</td>
+            <td>${item.customerNote || "-"}</td>
+            <td><span class="badge ${delivered ? "done" : "new"}">${item.orderStatus || "قيد التجهيز"}</span></td>
+            <td>${formatTime(item.createdAt)}</td>
+            <td>${delivered ? "—" : `<button class="green" data-order="${d.id}">تأكيد التوصيل</button>`}</td>
+          </tr>`;
+        });
+        document.getElementById("statRevenue").textContent = total.toFixed(6);
+        tbody.querySelectorAll("button[data-order]").forEach((btn) => {
+          btn.onclick = () => updateDoc(doc(db, "orders", btn.dataset.order), { orderStatus: "تم التوصيل" });
+        });
+      });
+
+      onSnapshot(query(collection(db, "logins"), orderBy("createdAt", "desc")), (snap) => {
+        document.getElementById("statLogins").textContent = snap.size;
+        const tbody = document.getElementById("loginsBody");
+        tbody.innerHTML = "";
+        snap.forEach((d) => {
+          const item = d.data();
+          tbody.innerHTML += `<tr>
+            <td>@${item.username || "-"}</td>
+            <td>${item.uid || "-"}</td>
+            <td>${formatTime(item.createdAt)}</td>
+          </tr>`;
+        });
+      });
+
+      onSnapshot(query(collection(db, "complaints"), orderBy("createdAt", "desc")), (snap) => {
+        document.getElementById("statComplaints").textContent = snap.size;
+        const tbody = document.getElementById("complaintsBody");
+        tbody.innerHTML = "";
+        snap.forEach((d) => {
+          const item = d.data();
+          const isDone = item.status === "تم الحل";
+          tbody.innerHTML += `<tr>
+            <td>@${item.username || "زائر"}</td>
+            <td>${item.message || "-"}</td>
+            <td><span class="badge ${isDone ? "done" : "new"}">${item.status || "جديدة"}</span></td>
+            <td>${formatTime(item.createdAt)}</td>
+            <td>${isDone ? "—" : `<button class="green" data-comp="${d.id}">إغلاق كمحلولة</button>`}</td>
+          </tr>`;
+        });
+        tbody.querySelectorAll("button[data-comp]").forEach((btn) => {
+          btn.onclick = () => updateDoc(doc(db, "complaints", btn.dataset.comp), { status: "تم الحل" });
+        });
+      });
+    }
+  </script>
+</body>
+</html>
