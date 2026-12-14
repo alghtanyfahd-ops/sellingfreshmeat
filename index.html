@@ -1525,6 +1525,7 @@
         const auth = await Pi.authenticate(scopes, onIncompletePaymentFound);
         if (auth && auth.user) {
           currentPiUser = auth.user;
+          window.currentPiUser = auth.user;
           document.getElementById("userStatus").textContent = `@${currentPiUser.username}`;
           if (loginBtn) loginBtn.textContent = "متصل (Mainnet)";
 
@@ -1577,6 +1578,7 @@
 
         const orderId = metadata.orderId;
         lastOrderId = orderId;
+        window.lastOrderId = orderId;
         setStatus(`جاري فتح نافذة دفع Mainnet للطلب #${orderId} بقيمة ${amountPi.toFixed(6)} π...`, "normal");
 
         Pi.createPayment(
@@ -1617,6 +1619,15 @@
                 if (!res.ok) {
                   setStatus(`فشل إكمال الدفع في الخادم: ${data.error || res.status}`, "error");
                   return;
+                }
+
+                if (typeof window.__recordCompletedOrderToFirestore === "function") {
+                  await window.__recordCompletedOrderToFirestore({
+                    amountPi,
+                    memo,
+                    metadata,
+                    txid,
+                  });
                 }
 
                 let mailMessage = "تم تسجيل الطلب";
@@ -1739,73 +1750,81 @@
     renderCart();
     initPiSdk();
   </script>
+
   <script type="module">
-  import { logActivity } from "./firebase-config.js";
+    import { logActivity } from "./firebase-config.js";
 
-  function currentUsername() {
-    return (window.getPiUser && window.getPiUser()?.username)
-      || localStorage.getItem("piUser")
-      || localStorage.getItem("username")
-      || "زائر";
-  }
+    function getActiveCustomerName(fallback = "") {
+      return (
+        fallback ||
+        document.getElementById("customerName")?.value.trim() ||
+        (window.currentPiUser && window.currentPiUser.username) ||
+        "زائر"
+      );
+    }
 
-  // دالة تسجيل الدخول (تُستدعى عند نجاح دخول المستخدم)
-  window.trackMeatLogin = async function (username = currentUsername(), uid = "") {
-    if (!username || username === "زائر") return;
-    await logActivity("logins", {
-      username,
-      uid: uid || localStorage.getItem("piUid") || "",
-      userAgent: navigator.userAgent
-    });
-  };
+    // 1. تسجيل دخول المستخدم عبر Pi بعد نجاح authenticatePiUser
+    const origAuthenticatePiUser = window.authenticatePiUser;
+    if (typeof origAuthenticatePiUser === "function") {
+      window.authenticatePiUser = async function (...args) {
+        const ok = await origAuthenticatePiUser.apply(this, args);
+        if (ok && window.currentPiUser && window.currentPiUser.username) {
+          await logActivity("logins", {
+            username: window.currentPiUser.username,
+            uid: window.currentPiUser.uid || "",
+            network: window.CONFIG?.piNetwork || "Pi Mainnet",
+            userAgent: navigator.userAgent
+          });
+        }
+        return ok;
+      };
+    }
 
-  // دالة تسجيل طلب شراء لحوم أو خدمة (تُستدعى عند إتمام الطلب أو الدفع)
-  window.trackMeatOrder = async function ({ product, weightOrQty, amount, currency = "PI", customerNote = "" }) {
-    await logActivity("orders", {
-      username: currentUsername(),
-      product: product || "طلب لحوم طازجة",
-      weightOrQty: weightOrQty || "-",
-      amount: Number(amount || 0),
-      currency,
-      customerNote,
-      orderStatus: "قيد التجهيز"
-    });
-  };
+    // 2. تسجيل الطلب الفعلي في Firestore بعد إتمام الدفع بنجاح
+    window.__recordCompletedOrderToFirestore = async function ({ amountPi, memo, metadata = {}, txid = "" }) {
+      const orderId = metadata.orderId || `MEAT-${Date.now()}`;
+      const itemsSummary = Array.isArray(metadata.items)
+        ? metadata.items.map((i) => `${i.name} (×${i.quantity})`).join("، ")
+        : memo || "طلب لحوم طازجة";
 
-  // دالة تسجيل شكوى عميل
-  window.trackMeatComplaint = async function (message, orderRef = "") {
-    if (!message || !message.trim()) return;
-    await logActivity("complaints", {
-      username: currentUsername(),
-      message: message.trim(),
-      orderRef,
-      status: "جديدة"
-    });
-  };
-
-  // ربط تلقائي إذا كانت دوال Pi أو الشكاوى موجودة بنفس الأسماء في موقعك
-  if (typeof window.handlePiLogin === "function") {
-    const origLogin = window.handlePiLogin;
-    window.handlePiLogin = async function () {
-      await origLogin();
-      await window.trackMeatLogin();
-    };
-  }
-
-  if (typeof window.triggerPiPayment === "function") {
-    const origPay = window.triggerPiPayment;
-    window.triggerPiPayment = function (memo, metadata, onSuccessCallback) {
-      origPay(memo, metadata, async () => {
-        await window.trackMeatOrder({
-          product: memo,
-          weightOrQty: metadata?.weight || metadata?.quantity || "-",
-          amount: metadata?.amount || 0.000002,
-          customerNote: JSON.stringify(metadata || {})
-        });
-        if (typeof onSuccessCallback === "function") await onSuccessCallback();
+      await logActivity("orders", {
+        orderId,
+        username: getActiveCustomerName(metadata.customerName),
+        piUsername: window.currentPiUser?.username || "",
+        product: memo || itemsSummary,
+        weightOrQty: itemsSummary,
+        amount: Number(amountPi || 0),
+        currency: "PI",
+        txid,
+        customerNote: [
+          metadata.customerEmail ? `البريد: ${metadata.customerEmail}` : "",
+          metadata.discountPercent ? `خصم: ${metadata.discountPercent}%` : ""
+        ]
+          .filter(Boolean)
+          .join(" | ") || "-",
+        orderStatus: "قيد التجهيز"
       });
     };
-  }
-</script>
+
+    // 3. تسجيل شكاوى العملاء في Firestore عند إرسال النموذج
+    const origSubmitComplaint = window.submitComplaint;
+    if (typeof origSubmitComplaint === "function") {
+      window.submitComplaint = async function (event, ...rest) {
+        const compData = typeof window.buildComplaintText === "function" ? window.buildComplaintText() : null;
+        if (compData && compData.message) {
+          await logActivity("complaints", {
+            ticketId: compData.ticketId,
+            username: compData.name || getActiveCustomerName(),
+            email: compData.email || "",
+            orderId: compData.orderId || "غير محدد",
+            type: compData.type || "شكوى عامة",
+            message: compData.message,
+            status: "جديدة"
+          });
+        }
+        return origSubmitComplaint.call(this, event, ...rest);
+      };
+    }
+  </script>
 </body>
 </html>
