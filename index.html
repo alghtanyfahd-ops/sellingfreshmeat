@@ -1739,5 +1739,73 @@
     renderCart();
     initPiSdk();
   </script>
+  <script type="module">
+  import { logActivity } from "./firebase-config.js";
+
+  function currentUsername() {
+    return (window.getPiUser && window.getPiUser()?.username)
+      || localStorage.getItem("piUser")
+      || localStorage.getItem("username")
+      || "زائر";
+  }
+
+  // دالة تسجيل الدخول (تُستدعى عند نجاح دخول المستخدم)
+  window.trackMeatLogin = async function (username = currentUsername(), uid = "") {
+    if (!username || username === "زائر") return;
+    await logActivity("logins", {
+      username,
+      uid: uid || localStorage.getItem("piUid") || "",
+      userAgent: navigator.userAgent
+    });
+  };
+
+  // دالة تسجيل طلب شراء لحوم أو خدمة (تُستدعى عند إتمام الطلب أو الدفع)
+  window.trackMeatOrder = async function ({ product, weightOrQty, amount, currency = "PI", customerNote = "" }) {
+    await logActivity("orders", {
+      username: currentUsername(),
+      product: product || "طلب لحوم طازجة",
+      weightOrQty: weightOrQty || "-",
+      amount: Number(amount || 0),
+      currency,
+      customerNote,
+      orderStatus: "قيد التجهيز"
+    });
+  };
+
+  // دالة تسجيل شكوى عميل
+  window.trackMeatComplaint = async function (message, orderRef = "") {
+    if (!message || !message.trim()) return;
+    await logActivity("complaints", {
+      username: currentUsername(),
+      message: message.trim(),
+      orderRef,
+      status: "جديدة"
+    });
+  };
+
+  // ربط تلقائي إذا كانت دوال Pi أو الشكاوى موجودة بنفس الأسماء في موقعك
+  if (typeof window.handlePiLogin === "function") {
+    const origLogin = window.handlePiLogin;
+    window.handlePiLogin = async function () {
+      await origLogin();
+      await window.trackMeatLogin();
+    };
+  }
+
+  if (typeof window.triggerPiPayment === "function") {
+    const origPay = window.triggerPiPayment;
+    window.triggerPiPayment = function (memo, metadata, onSuccessCallback) {
+      origPay(memo, metadata, async () => {
+        await window.trackMeatOrder({
+          product: memo,
+          weightOrQty: metadata?.weight || metadata?.quantity || "-",
+          amount: metadata?.amount || 0.000002,
+          customerNote: JSON.stringify(metadata || {})
+        });
+        if (typeof onSuccessCallback === "function") await onSuccessCallback();
+      });
+    };
+  }
+</script>
 </body>
 </html>
