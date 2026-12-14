@@ -18,12 +18,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyC_fXDRN4OAHIunPCnW5feaPMaPiuRIqok",
+  authDomain: "selling-fresh-meat.firebaseapp.com",
+  projectId: "selling-fresh-meat",
+  storageBucket: "selling-fresh-meat.firebasestorage.app",
+  messagingSenderId: "280162112848",
+  appId: "1:280162112848:web:7b6ba163b4ac8e794c4855",
+  measurementId: "G-X9L2SYPWFL"
 };
 
 const app = initializeApp(firebaseConfig);
